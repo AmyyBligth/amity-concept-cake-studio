@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Slice Atelier — The first slice is the promise.</title>
+<meta name="description" content="First Slice Atelier is a cake studio concept where every cake starts with a sketch. A concept site by Amity Luna Studio.">
+<meta name="theme-color" content="#FFF8F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFF8F0'/%3E%3Cpath d='M12 26 L52 18 L52 46 L12 46 Z' fill='%23D9A441'/%3E%3Cpath d='M12 34 H52 M12 40 H52' stroke='%238A5A3B' stroke-width='3'/%3E%3Cpath d='M12 26 L52 18' stroke='%235A7A5A' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF8F0; --paper:#FBEFE1; --brown:#8A5A3B; --ink:#4A2F1F; --gold:#D9A441; --green:#5A7A5A;
+  --line:rgba(138,90,59,.18);
+  --display:"Playfair Display",Georgia,serif; --text:"Newsreader",Georgia,serif; --hand:"Great Vibes",cursive;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:74px}
+body{background:var(--cream);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+/* sketchbook grid paper */
+.grid-paper{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s}
+.top.scrolled{background:rgba(255,248,240,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(138,90,59,.25)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:34px;height:34px;transition:transform .5s var(--ease)}
+.brand:hover svg{transform:rotate(-10deg) translateY(-2px)}
+.brand b{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand b i{font-family:var(--hand);font-weight:400;font-style:normal;color:var(--brown);font-size:22px;margin-left:2px}
+.nav{display:flex;gap:24px;align-items:center}
+.nav a{text-decoration:none;font-size:16px;position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--brown);background:var(--brown);color:var(--cream);font-family:var(--text);font-weight:500;font-size:17px;padding:12px 22px;border-radius:999px;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 5s var(--ease) infinite}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(74,47,31,.8)}
+.btn.ghost{background:transparent;color:var(--brown)}
+.btn.green{background:var(--green);border-color:var(--green)}
+.btn.small{padding:8px 15px;font-size:15px}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.menu-btn{display:none;background:none;border:1.5px solid var(--brown);width:42px;height:42px;border-radius:50%;cursor:pointer}
+.menu-btn span{display:block;width:16px;height:1.5px;background:var(--brown);margin:4px auto}
+@media (max-width:820px){
+  .nav{position:fixed;inset:64px 0 auto;flex-direction:column;align-items:flex-start;gap:0;background:var(--cream);padding:6px 20px 18px;border-bottom:1px solid rgba(138,90,59,.3);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.35s var(--ease)}
+  .nav.open{transform:none;opacity:1;pointer-events:auto}
+  .nav a{padding:12px 0;width:100%;border-bottom:1px dashed rgba(138,90,59,.25);font-size:18px}
+  .nav .btn{margin-top:14px;width:auto;border-bottom:1.5px solid var(--brown)}
+  .menu-btn{display:block}
+}
+
+/* hero */
+.hero{min-height:100svh;padding:84px 0 36px;display:flex;align-items:center;overflow:hidden;position:relative}
+.hero .wrap{display:grid;gap:8px;align-items:center}
+@media (min-width:920px){.hero .wrap{grid-template-columns:1fr 1fr;gap:30px}}
+.eyebrow{font-family:var(--hand);font-size:30px;color:var(--green);line-height:1}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,9.4vw,96px);line-height:.95;letter-spacing:-.02em;margin:6px 0 10px}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hero h1 .w>span{display:inline-block;animation:rise 1.1s var(--ease) both}
+.hero h1 .w:nth-child(2)>span{animation-delay:.08s}.hero h1 .w:nth-child(3)>span{animation-delay:.16s}.hero h1 .w:nth-child(4)>span{animation-delay:.24s}.hero h1 .w:nth-child(5)>span{animation-delay:.32s}.hero h1 .w:nth-child(6)>span{animation-delay:.4s}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--brown)}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.name-line{font-family:var(--display);font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--brown);margin-bottom:8px}
+.lede{max-width:36ch;font-size:19px;color:#6b4a35}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.facts{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:var(--brown)}
+.facts span{display:inline-flex;align-items:center;gap:6px}
+.facts span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+.cake-stage{position:relative;width:min(100%,520px);justify-self:center}
+@media (max-width:919px){.cake-stage{order:-1;width:min(92%,380px);margin-top:4px}}
+.cake-stage svg{width:100%;height:auto;display:block;overflow:visible}
+.pencil{fill:none;stroke:var(--brown);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:sketch 2.2s ease-out .2s forwards}
+@keyframes sketch{to{stroke-dashoffset:0}}
+.paint{opacity:0;animation:paint 1.2s ease-out 1.5s forwards}
+@keyframes paint{to{opacity:1}}
+.knife{cursor:grab;transition:transform .9s var(--ease)}
+.knife-bob{animation:knifebob 2.6s ease-in-out infinite}
+@keyframes knifebob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-2deg)}}
+.cut .knife{transform:translateY(170px)}
+.cut .knife-bob{animation:none}
+.slice{opacity:0;transition:transform 1.1s var(--ease) .55s,opacity .2s .5s}
+.cut .slice{opacity:1;transform:translate(118px,52px) rotate(8deg)}
+.cutline{stroke-dasharray:5 6;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-22}}
+.cut .cutline{opacity:0}
+.gap{opacity:0;transition:opacity .4s .6s}
+.cut .gap{opacity:1}
+.crumb{opacity:0}
+.cut .crumb{animation:crumb 1.6s ease-in .9s infinite}
+.crumb:nth-of-type(2){animation-delay:1.2s}.crumb:nth-of-type(3){animation-delay:1.5s}
+@keyframes crumb{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(46px)}}
+.cut-ui{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;margin-top:4px}
+.cut-ui .hand{font-family:var(--hand);font-size:26px;color:var(--brown);line-height:1}
+.flavor-dots{display:flex;gap:6px}
+.flavor-dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--cream);box-shadow:0 0 0 1.5px var(--brown);cursor:pointer;transition:transform .3s var(--ease)}
+.flavor-dots button[aria-pressed="true"]{transform:scale(1.2);box-shadow:0 0 0 2px var(--green)}
+.promise-note{position:absolute;top:2%;right:0;font-family:var(--hand);font-size:24px;color:var(--green);transform:rotate(6deg);animation:sway 5s ease-in-out infinite;max-width:9em;text-align:right;line-height:1.05}
+@keyframes sway{50%{transform:rotate(3deg) translateY(-6px)}}
+.petal{position:absolute;top:-20px;width:10px;height:14px;border-radius:60% 0 60% 0;background:var(--gold);opacity:.55;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(60px,110vh) rotate(540deg)}}
+
+/* ribbon marquee */
+.ribbon{background:var(--green);color:var(--cream);overflow:hidden;padding:13px 0}
+.ribbon-track{display:flex;width:max-content;animation:marquee 36s linear infinite}
+.ribbon:hover .ribbon-track{animation-play-state:paused}
+.ribbon-track span{font-family:var(--display);font-style:italic;font-size:20px;white-space:nowrap;padding-right:28px}
+.ribbon-track b{font-family:var(--hand);font-weight:400;color:var(--gold);font-size:26px;padding-right:28px;line-height:1}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:96px 0;position:relative}
+.label{font-family:var(--hand);font-size:30px;color:var(--green);line-height:1;display:block}
+.h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,5.6vw,60px);line-height:1.02;letter-spacing:-.02em;max-width:17ch;margin-top:6px}
+.h2 em{font-style:italic;font-weight:600;color:var(--brown)}
+.sub{max-width:52ch;margin-top:12px;color:#6b4a35}
+.js .rv{opacity:0;transform:translateY(56px) rotate(var(--r,0deg));transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:rotate(var(--r,0deg))}
+
+/* ritual: sketchbook pages */
+.pages{display:grid;gap:30px;margin-top:46px}
+@media (min-width:900px){.pages{grid-template-columns:1fr 1.15fr 1fr;align-items:start}.pages .pg:nth-child(2){margin-top:46px}.pages .pg:nth-child(3){margin-top:10px}}
+.pg{position:relative;background:#fff;padding:30px 24px 26px;box-shadow:0 22px 40px -28px rgba(74,47,31,.55);border:1px solid rgba(138,90,59,.15)}
+.pg::before{content:"";position:absolute;top:-12px;left:28px;width:84px;height:24px;background:rgba(90,122,90,.35);transform:rotate(-4deg)}
+.pg:nth-child(2)::before{background:rgba(217,164,65,.45);left:auto;right:30px;transform:rotate(5deg)}
+.pg .no{font-family:var(--hand);font-size:56px;line-height:.8;color:var(--gold)}
+.pg h3{font-family:var(--display);font-size:26px;margin:8px 0 6px}
+.pg p{font-size:16px;color:#6b4a35}
+.pg svg{width:100%;height:110px;margin:6px 0 4px;overflow:visible}
+.pg .doodle{fill:none;stroke:var(--brown);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600}
+.pg.in .doodle{animation:redraw 7s ease-in-out infinite}
+@keyframes redraw{0%{stroke-dashoffset:600}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-600}}
+.pg:hover{z-index:2}
+.pg:hover .no{animation:wiggle .6s}
+@keyframes wiggle{30%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
+
+/* flavors */
+.flavors{background:var(--paper)}
+.flv-grid{display:grid;gap:24px;margin-top:44px}
+@media (min-width:900px){.flv-grid{grid-template-columns:1.2fr 1fr 1fr}.flv:nth-child(2){margin-top:60px}.flv:nth-child(3){margin-top:20px}}
+.flv{background:var(--cream);border:1px solid rgba(138,90,59,.2);padding:20px 22px 22px;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.flv:hover{transform:translateY(-6px);box-shadow:0 26px 40px -28px rgba(74,47,31,.6)}
+.flv svg{width:100%;height:auto;display:block}
+.flv .sk{fill:none;stroke:var(--brown);stroke-width:1.3;stroke-linecap:round}
+.flv .col{opacity:0;transition:opacity 1.2s var(--ease) .4s}
+.flv.in .col{opacity:1}
+.flv.in .sk{animation:sketchloop 8s ease-in-out infinite}
+@keyframes sketchloop{0%,100%{stroke-dasharray:4 0}50%{stroke-dasharray:4 3}}
+.flv .tag{position:absolute;top:16px;right:16px;font-family:var(--hand);font-size:24px;color:var(--green);transform:rotate(-6deg)}
+.flv h3{font-family:var(--display);font-size:24px;line-height:1.15;margin-top:6px}
+.flv h3 em{font-style:italic;color:var(--brown);font-weight:600}
+.flv p{font-size:16px;color:#6b4a35;margin-top:4px}
+.flv .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px;flex-wrap:wrap}
+.flv .price{font-family:var(--display);font-size:26px;color:var(--brown)}
+.flv .price small{font-family:var(--text);font-size:14px;color:#8b6a54;margin-left:4px}
+.steam{animation:steam 3s ease-in-out infinite}
+@keyframes steam{50%{transform:translateY(-6px);opacity:.4}}
+
+/* order */
+.order-grid{display:grid;gap:34px;margin-top:44px}
+@media (min-width:980px){.order-grid{grid-template-columns:1fr 1fr;align-items:start}}
+form.order{display:grid;gap:20px}
+.f legend,.f label.lab{display:block;font-family:var(--display);font-weight:600;font-size:16px;margin-bottom:8px}
+fieldset{border:0}
+.f input[type=date],.f input[type=text]{width:100%;background:#fff;border:1.5px solid rgba(138,90,59,.35);padding:11px 14px;font-size:18px;border-radius:12px;transition:border-color .3s}
+.f input:focus{outline:none;border-color:var(--green)}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{position:relative}
+.choice input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.choice span{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1.5px solid rgba(138,90,59,.35);border-radius:999px;font-size:16px;background:#fff;transition:.3s var(--ease)}
+.choice span i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.choice input:checked+span{border-color:var(--green);background:var(--green);color:var(--cream);transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(90,122,90,.9)}
+.choice input:focus-visible+span{outline:2px solid var(--green);outline-offset:2px}
+.range-row{display:flex;align-items:center;gap:14px}
+input[type=range]{flex:1;accent-color:var(--green);height:28px}
+.guests-out{font-family:var(--display);font-size:30px;color:var(--brown);min-width:3ch;text-align:right}
+.two{display:grid;gap:18px}
+@media (min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.err{color:#A2442A;font-size:15px;min-height:1.2em}
+
+.sheet{position:relative;background:#fff;padding:26px 22px 24px;border:1px solid rgba(138,90,59,.2);box-shadow:0 30px 50px -36px rgba(74,47,31,.7)}
+.sheet .hd span:last-child{letter-spacing:.04em;white-space:nowrap}
+.sheet .hd{display:flex;justify-content:space-between;gap:10px;font-family:var(--display);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown)}
+.sheet svg{width:100%;height:auto;display:block;margin:6px 0}
+.sheet .tier{transition:transform .8s var(--ease),opacity .6s}
+.sheet .tier.off{opacity:0;transform:translateY(-30px)}
+.sheet .lines{font-size:16px;color:#6b4a35;display:grid;gap:4px}
+.sheet .lines b{color:var(--ink);font-weight:500}
+.sheet .total{display:flex;align-items:baseline;justify-content:space-between;border-top:1.5px dashed rgba(138,90,59,.4);margin-top:12px;padding-top:10px}
+.sheet .total span{font-size:15px;color:#8b6a54}
+.sheet .total b{font-family:var(--display);font-size:32px;color:var(--brown)}
+.sheet .stamp{position:absolute;right:16px;top:58px;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.14em;color:var(--green);border:2.5px solid var(--green);padding:8px 12px;border-radius:6px;transform:rotate(-12deg) scale(2);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s;background:rgba(255,248,240,.85)}
+.sheet.done .stamp{opacity:1;transform:rotate(-12deg) scale(1)}
+.sheet .okmsg{display:none;margin-top:14px;font-size:17px}
+.sheet .okmsg .hand{font-family:var(--hand);font-size:38px;color:var(--green);line-height:1;display:block}
+.sheet.done .okmsg{display:block;animation:pop .7s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.sheet .seal{margin:0;position:absolute;width:84px;height:84px;right:-18px;bottom:-30px;animation:spin 20s linear infinite}
+.sheet{padding-bottom:64px}
+#order{overflow:hidden}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* footer */
+footer{background:var(--ink);color:var(--cream);padding:56px 0 34px;overflow:hidden}
+.big{font-family:var(--display);font-weight:800;font-style:italic;font-size:clamp(60px,13vw,170px);line-height:.95;white-space:nowrap;display:flex;width:max-content;animation:marquee 44s linear infinite;color:transparent;-webkit-text-stroke:1px rgba(217,164,65,.7)}
+.big span{padding-right:60px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:30px;font-size:15px;color:#e8d8c6}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--gold)}
+.credit{margin-top:22px;font-size:14px;font-style:italic;color:#cdb8a3}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:60}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="First Slice Atelier, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 L56 20 L56 50 L8 50 Z" fill="#D9A441"/><path d="M8 38 H56 M8 44 H56" stroke="#8A5A3B" stroke-width="3"/><path d="M8 30 L56 20" stroke="#5A7A5A" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="16" r="4" fill="#8A5A3B"/></svg>
+      <b>First Slice <i>atelier</i></b>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#ritual">The ritual</a>
+      <a href="#flavors">Flavors</a>
+      <a href="#order">Order a cake</a>
+      <a class="btn small" href="#order">Sketch my cake</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero grid-paper" id="home" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <p class="name-line">First Slice Atelier · cake studio</p>
+      <h1 id="h1"><span class="w"><span>The</span></span> <span class="w"><span><em>first</em></span></span> <span class="w"><span><em>slice</em></span></span> <span class="w"><span>is</span></span> <span class="w"><span>the</span></span> <span class="w"><span>promise.</span></span></h1>
+      <p class="lede">Every cake here begins as a pencil sketch and ends with one cut, made in front of you. That slice is what we promised on paper.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#order">Sketch my cake</a>
+        <a class="btn ghost" href="#flavors">Taste the flavors</a>
+      </div>
+      <div class="facts"><span>Slices at $8</span><span>Three house flavors</span><span>Sketched before it's baked</span></div>
+    </div>
+    <div class="cake-stage" id="stage">
+      <span class="promise-note" aria-hidden="true">sketch no. 1</span>
+      <svg viewBox="0 0 480 430" role="img" aria-labelledby="cakeTitle">
+        <title id="cakeTitle">A layered cake drawn in pencil, with a knife ready to cut the first slice</title>
+        <!-- stand -->
+        <ellipse class="paint" cx="236" cy="372" rx="196" ry="30" fill="#EAD9C4"/>
+        <ellipse class="pencil" cx="236" cy="372" rx="196" ry="30"/>
+        <path class="pencil" d="M210 400 L196 424 H276 L262 400"/>
+        <!-- cake body -->
+        <g class="paint">
+          <path d="M80 182 V340 Q236 384 392 340 V182 Z" fill="#F6E6CF"/>
+          <path d="M80 236 Q236 276 392 236" stroke="var(--fill1,#D9A441)" stroke-width="10" fill="none" opacity=".85"/>
+          <path d="M80 292 Q236 332 392 292" stroke="var(--fill1,#D9A441)" stroke-width="10" fill="none" opacity=".85"/>
+          <ellipse cx="236" cy="182" rx="156" ry="40" fill="#FFF8F0"/>
+          <path d="M96 196 q10 20 20 0 q10 22 22 0 q10 22 22 0 M318 198 q10 22 22 0 q10 20 20 0" stroke="#FFF8F0" stroke-width="10" fill="none" stroke-linecap="round"/>
+        </g>
+        <path class="pencil" d="M80 182 V340 Q236 384 392 340 V182"/>
+        <ellipse class="pencil" cx="236" cy="182" rx="156" ry="40"/>
+        <path class="pencil" d="M80 236 Q236 276 392 236 M80 292 Q236 332 392 292" stroke-dasharray="6 6"/>
+        <!-- decoration -->
+        <g class="paint">
+          <circle cx="170" cy="172" r="9" fill="var(--deco,#5A7A5A)"/><circle cx="236" cy="160" r="11" fill="var(--deco,#5A7A5A)"/><circle cx="300" cy="172" r="9" fill="var(--deco,#5A7A5A)"/>
+          <path d="M228 150 q8 -26 22 -30" stroke="#5A7A5A" stroke-width="3" fill="none"/>
+        </g>
+        <path class="cutline" d="M236 182 L282 214 L336 202" fill="none" stroke="#5A7A5A" stroke-width="2"/>
+        <!-- exposed interior once the slice is out -->
+        <g class="gap">
+          <path d="M282 214 L336 202 L336 350 L282 360 Z" fill="#4A2F1F" opacity=".12"/>
+          <path d="M282 214 L236 182 L236 352 L282 360 Z" fill="var(--sponge,#F3D9A4)"/>
+          <path d="M236 230 L282 250 M236 284 L282 306" stroke="var(--fill1,#D9A441)" stroke-width="9"/>
+          <path d="M236 182 L282 214 L282 360" fill="none" stroke="#8A5A3B" stroke-width="1.4"/>
+        </g>
+        <!-- the slice -->
+        <g class="slice" id="slice">
+          <path d="M282 214 L336 202 L336 350 Q310 356 282 360 Z" fill="var(--sponge,#F3D9A4)"/>
+          <path d="M282 252 L336 242 M282 308 L336 298" stroke="var(--fill1,#D9A441)" stroke-width="10"/>
+          <path d="M282 214 L336 202 L236 182 Z" fill="#FFF8F0" stroke="#8A5A3B" stroke-width="1.2"/>
+          <path d="M282 214 L336 202 L336 350 Q310 356 282 360 Z" fill="none" stroke="#8A5A3B" stroke-width="1.4"/>
+          <circle cx="300" cy="196" r="7" fill="var(--deco,#5A7A5A)"/>
+        </g>
+        <circle class="crumb" cx="300" cy="362" r="3" fill="#C99B5E"/><circle class="crumb" cx="318" cy="360" r="2.5" fill="#C99B5E"/><circle class="crumb" cx="290" cy="358" r="2" fill="#C99B5E"/>
+        <!-- knife -->
+        <g class="knife" id="knife">
+          <g class="knife-bob">
+            <path d="M286 14 L300 14 L304 160 Q296 178 284 160 Z" fill="#E6E1DA" stroke="#8A5A3B" stroke-width="1.4"/>
+            <path d="M296 20 L298 150" stroke="#fff" stroke-width="2" opacity=".8"/>
+            <rect x="282" y="-50" width="22" height="66" rx="8" fill="#8A5A3B"/>
+            <circle cx="293" cy="-36" r="2.5" fill="#D9A441"/><circle cx="293" cy="0" r="2.5" fill="#D9A441"/>
+          </g>
+        </g>
+      </svg>
+      <div class="cut-ui">
+        <span class="hand" id="cutHint">choose, then cut —</span>
+        <div class="flavor-dots" role="group" aria-label="Choose the flavor to cut">
+          <button type="button" data-f="lemon" aria-pressed="true" style="background:#F2D36B" title="Lemon &amp; elderflower" aria-label="Lemon and elderflower"></button>
+          <button type="button" data-f="choc" aria-pressed="false" style="background:#4A2A22" title="Dark chocolate &amp; cherry" aria-label="Dark chocolate and cherry"></button>
+          <button type="button" data-f="pist" aria-pressed="false" style="background:#9DB37F" title="Pistachio &amp; rose" aria-label="Pistachio and rose"></button>
+        </div>
+        <button class="btn green small" type="button" id="cutBtn">Cut the first slice</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="ribbon-track">
+  <span>lemon &amp; elderflower</span><b>✿</b><span>dark chocolate &amp; cherry</span><b>✿</b><span>pistachio &amp; rose</span><b>✿</b><span>the first slice is the promise</span><b>✿</b>
+  <span>lemon &amp; elderflower</span><b>✿</b><span>dark chocolate &amp; cherry</span><b>✿</b><span>pistachio &amp; rose</span><b>✿</b><span>the first slice is the promise</span><b>✿</b>
+</div></div>
+
+<section class="sec" id="ritual" aria-labelledby="rit">
+  <div class="wrap">
+    <div class="rv">
+      <span class="label">three pages before the oven</span>
+      <h2 class="h2" id="rit">The ritual of the <em>first slice</em></h2>
+      <p class="sub">No cake leaves the atelier without these three pages in its folder.</p>
+    </div>
+    <div class="pages">
+      <article class="pg rv" style="--r:-1.5deg">
+        <span class="no">i.</span>
+        <svg viewBox="0 0 260 110" aria-hidden="true"><path class="doodle" d="M30 90 h60 M40 90 v-28 h40 v28 M60 62 v-14 M54 48 q6 -12 12 0 M150 70 q20 -40 40 0 q20 40 40 0 M150 70 q20 30 40 0"/><circle class="doodle" cx="190" cy="40" r="10"/></svg>
+        <h3>The tasting</h3>
+        <p>Small squares of every sponge and filling on one plate. You point, we write it down. Lemon too sharp? Noted in the margin.</p>
+      </article>
+      <article class="pg rv" style="--r:1deg">
+        <span class="no">ii.</span>
+        <svg viewBox="0 0 260 110" aria-hidden="true"><path class="doodle" d="M60 96 h140 M74 96 v-34 h112 v34 M90 62 v-26 h80 v26 M110 36 v-16 h40 v16 M40 20 l30 30 M34 14 l8 -4 l4 8"/></svg>
+        <h3>The sketch</h3>
+        <p>Every cake starts with a pencil drawing: tiers, layers, the exact flower on top. You sign the page before anything is baked.</p>
+      </article>
+      <article class="pg rv" style="--r:-.5deg">
+        <span class="no">iii.</span>
+        <svg viewBox="0 0 260 110" aria-hidden="true"><path class="doodle" d="M40 90 h120 v-50 l-120 0 z M160 40 l40 -14 v50 l-40 14 M40 40 l40 -14 h120 M100 26 l10 -24 M60 60 h100 M60 74 h100"/></svg>
+        <h3>The first slice</h3>
+        <p>On the day, we cut the first slice together. If it doesn't match the sketch, layer for layer, it's on us.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec flavors grid-paper" id="flavors" aria-labelledby="flv">
+  <div class="wrap">
+    <div class="rv">
+      <span class="label">the flavor sheet</span>
+      <h2 class="h2" id="flv">Three flavors, <em>drawn before they're baked.</em></h2>
+      <p class="sub">Each one is sketched in pencil first, then painted in. Every slice is $8.</p>
+    </div>
+    <div class="flv-grid">
+      <article class="flv rv" data-f="lemon">
+        <span class="tag">bright</span>
+        <svg viewBox="0 0 300 190" aria-hidden="true">
+          <g class="col"><path d="M70 70 L230 50 L230 160 L70 170 Z" fill="#FBEFC8"/><path d="M70 104 L230 88 M70 138 L230 124" stroke="#F2D36B" stroke-width="12"/><path d="M70 70 L230 50 L150 30 Z" fill="#FFF8F0"/><circle cx="160" cy="44" r="8" fill="#F2F2E6" stroke="#5A7A5A"/><circle cx="176" cy="48" r="6" fill="#F2F2E6" stroke="#5A7A5A"/></g>
+          <path class="sk" d="M70 70 L230 50 L230 160 L70 170 Z M70 70 L150 30 L230 50 M70 104 L230 88 M70 138 L230 124"/>
+          <path class="steam sk" d="M120 22 q6 -10 0 -18 M200 26 q6 -10 0 -18" opacity=".6"/>
+        </svg>
+        <h3>Lemon <em>&amp; elderflower</em></h3>
+        <p>Lemon sponge, elderflower syrup, lemon curd and a cloud of vanilla buttercream.</p>
+        <div class="row"><span class="price">$8<small>a slice</small></span><button class="btn ghost small pickf" type="button" data-f="lemon">Order this one</button></div>
+      </article>
+      <article class="flv rv" data-f="choc">
+        <span class="tag">deep</span>
+        <svg viewBox="0 0 300 190" aria-hidden="true">
+          <g class="col"><path d="M70 70 L230 50 L230 160 L70 170 Z" fill="#5A342A"/><path d="M70 104 L230 88 M70 138 L230 124" stroke="#A3243B" stroke-width="12"/><path d="M70 70 L230 50 L150 30 Z" fill="#3E241C"/><circle cx="150" cy="40" r="9" fill="#A3243B"/><path d="M150 31 q4 -14 14 -16" stroke="#5A7A5A" stroke-width="2.5" fill="none"/></g>
+          <path class="sk" d="M70 70 L230 50 L230 160 L70 170 Z M70 70 L150 30 L230 50 M70 104 L230 88 M70 138 L230 124"/>
+        </svg>
+        <h3>Dark chocolate <em>&amp; cherry</em></h3>
+        <p>Dark chocolate sponge, sour cherry compote and a glossy ganache that sets just before you cut.</p>
+        <div class="row"><span class="price">$8<small>a slice</small></span><button class="btn ghost small pickf" type="button" data-f="choc">Order this one</button></div>
+      </article>
+      <article class="flv rv" data-f="pist">
+        <span class="tag">soft</span>
+        <svg viewBox="0 0 300 190" aria-hidden="true">
+          <g class="col"><path d="M70 70 L230 50 L230 160 L70 170 Z" fill="#DCE5C6"/><path d="M70 104 L230 88 M70 138 L230 124" stroke="#E9A6B2" stroke-width="12"/><path d="M70 70 L230 50 L150 30 Z" fill="#FFF8F0"/><path d="M140 40 q10 -14 20 0 q-10 10 -20 0" fill="#E9A6B2"/><circle cx="178" cy="46" r="4" fill="#9DB37F"/><circle cx="124" cy="50" r="4" fill="#9DB37F"/></g>
+          <path class="sk" d="M70 70 L230 50 L230 160 L70 170 Z M70 70 L150 30 L230 50 M70 104 L230 88 M70 138 L230 124"/>
+        </svg>
+        <h3>Pistachio <em>&amp; rose</em></h3>
+        <p>Toasted pistachio sponge, rose-water cream and crushed pistachio on the crown.</p>
+        <div class="row"><span class="price">$8<small>a slice</small></span><button class="btn ghost small pickf" type="button" data-f="pist">Order this one</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="order" aria-labelledby="ord">
+  <div class="wrap">
+    <div class="rv">
+      <span class="label">the order sheet</span>
+      <h2 class="h2" id="ord">Start with <em>a sketch.</em></h2>
+      <p class="sub">Tell us the flavor, the date and how many guests. The sketch draws itself as you choose.</p>
+    </div>
+    <div class="order-grid">
+      <form class="order rv" id="orderForm" novalidate>
+        <fieldset class="f">
+          <legend>The flavor</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="flavor" value="lemon" checked><span><i style="background:#F2D36B"></i>Lemon &amp; elderflower</span></label>
+            <label class="choice"><input type="radio" name="flavor" value="choc"><span><i style="background:#5A342A"></i>Dark chocolate &amp; cherry</span></label>
+            <label class="choice"><input type="radio" name="flavor" value="pist"><span><i style="background:#9DB37F"></i>Pistachio &amp; rose</span></label>
+          </div>
+        </fieldset>
+        <div class="f">
+          <label class="lab" for="guests">Number of guests</label>
+          <div class="range-row"><input id="guests" name="guests" type="range" min="8" max="120" step="2" value="24" aria-describedby="gOut"><output class="guests-out" id="gOut" for="guests">24</output></div>
+        </div>
+        <div class="two">
+          <div class="f"><label class="lab" for="date">The date</label><input id="date" name="date" type="date" required></div>
+          <div class="f"><label class="lab" for="cname">Your name</label><input id="cname" name="cname" type="text" autocomplete="name" placeholder="for the sketch page" required></div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <div><button class="btn" type="submit">Approve my sketch</button></div>
+      </form>
+
+      <aside class="sheet rv" id="sheet" aria-live="polite" style="--r:.8deg">
+        <div class="hd"><span>Sketch sheet</span><span id="sheetNo">No. FS-—</span></div>
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <path d="M40 184 H280" stroke="#8A5A3B" stroke-width="1.4"/>
+          <g class="tier" id="t1"><rect x="70" y="128" width="180" height="56" rx="4" fill="var(--s-sponge)" stroke="#8A5A3B" stroke-width="1.4"/><path d="M70 148 H250 M70 166 H250" stroke="var(--s-fill)" stroke-width="5"/></g>
+          <g class="tier" id="t2"><rect x="98" y="80" width="124" height="48" rx="4" fill="var(--s-sponge)" stroke="#8A5A3B" stroke-width="1.4"/><path d="M98 98 H222 M98 113 H222" stroke="var(--s-fill)" stroke-width="5"/></g>
+          <g class="tier" id="t3"><rect x="124" y="40" width="72" height="40" rx="4" fill="var(--s-sponge)" stroke="#8A5A3B" stroke-width="1.4"/><path d="M124 56 H196 M124 68 H196" stroke="var(--s-fill)" stroke-width="4"/></g>
+          <path d="M150 40 q10 -24 20 0" fill="none" stroke="#5A7A5A" stroke-width="2"/>
+        </svg>
+        <div class="lines">
+          <div>Flavor: <b id="sFlavor">Lemon &amp; elderflower</b></div>
+          <div>Guests: <b id="sGuests">24</b> · <b id="sTiers">2 tiers</b></div>
+          <div>Date: <b id="sDate">to be circled</b></div>
+        </div>
+        <div class="total"><span id="sCalc">24 slices × $8</span><b id="sTotal">$192</b></div>
+        <span class="stamp" aria-hidden="true">SKETCH APPROVED</span>
+        <div class="okmsg" id="okmsg"><span class="hand">Promised.</span><span id="okText"></span><br><button class="btn ghost small" type="button" id="again" style="margin-top:12px">Draw another cake</button></div>
+        <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><circle cx="50" cy="50" r="48" fill="#D9A441"/><text font-family="Playfair Display" font-style="italic" font-size="10" letter-spacing="1.5" fill="#4A2F1F"><textPath href="#ring">the first slice is the promise · </textPath></text><path d="M36 56 L64 48 L64 64 L36 64 Z" fill="#FFF8F0" stroke="#4A2F1F"/></svg>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="big" aria-hidden="true"><span>First Slice Atelier</span><span>First Slice Atelier</span><span>First Slice Atelier</span></div>
+  <div class="wrap">
+    <div class="foot">
+      <span>The first slice is the promise.</span>
+      <nav aria-label="Footer"><a href="#ritual">Ritual</a><a href="#flavors">Flavors</a><a href="#order">Order</a><a href="#home">Top ↑</a></nav>
+    </div>
+    <p class="credit">Concept site by Amity Luna Studio — a fictional business, created as a studio concept piece.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var top=document.getElementById('top'),bar=document.querySelector('.progress');
+  function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;top.classList.toggle('scrolled',y>20);bar.style.transform='scaleX('+(h>0?y/h:0)+')'}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var mb=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=((i%3)*.1)+'s';io.observe(el)});
+
+  // petals, continuous
+  var hero=document.getElementById('home');
+  for(var i=0;i<9;i++){var pe=document.createElement('span');pe.className='petal';pe.setAttribute('aria-hidden','true');pe.style.left=(i*11+3)+'%';pe.style.animationDuration=(9+i%4*2.5)+'s';pe.style.animationDelay=(-i*1.7)+'s';pe.style.background=i%3==0?'#5A7A5A':i%3==1?'#D9A441':'#E9A6B2';hero.appendChild(pe)}
+
+  var F={
+    lemon:{name:'Lemon & elderflower',sponge:'#FBEFC8',fill:'#F2D36B',deco:'#5A7A5A'},
+    choc:{name:'Dark chocolate & cherry',sponge:'#5A342A',fill:'#A3243B',deco:'#A3243B'},
+    pist:{name:'Pistachio & rose',sponge:'#DCE5C6',fill:'#E9A6B2',deco:'#9DB37F'}
+  };
+  // ---- signature: cut the first slice ----
+  var stage=document.getElementById('stage'),cutBtn=document.getElementById('cutBtn'),hint=document.getElementById('cutHint'),knife=document.getElementById('knife');
+  function paintHero(f){var c=F[f];stage.style.setProperty('--sponge',c.sponge);stage.style.setProperty('--fill1',c.fill);stage.style.setProperty('--deco',c.deco)}
+  function setHeroFlavor(f){document.querySelectorAll('.flavor-dots button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
+    if(stage.classList.contains('cut')){stage.classList.remove('cut');setTimeout(function(){paintHero(f)},500);cutBtn.textContent='Cut the first slice';hint.textContent='choose, then cut —'}else paintHero(f)}
+  paintHero('lemon');
+  document.querySelectorAll('.flavor-dots button').forEach(function(b){b.addEventListener('click',function(){setHeroFlavor(b.dataset.f)})});
+  function toggleCut(){var c=stage.classList.toggle('cut');cutBtn.textContent=c?'Put the slice back':'Cut the first slice';var cur=document.querySelector('.flavor-dots [aria-pressed=true]').dataset.f;hint.textContent=c?'there it is: '+F[cur].name.toLowerCase():'choose, then cut —'}
+  cutBtn.addEventListener('click',toggleCut);
+  knife.addEventListener('click',function(){if(!stage.classList.contains('cut'))toggleCut()});
+  // drag the knife down to cut
+  var sy=null;knife.addEventListener('pointerdown',function(e){sy=e.clientY;knife.setPointerCapture(e.pointerId)});
+  knife.addEventListener('pointerup',function(e){if(sy!==null&&e.clientY-sy>20&&!stage.classList.contains('cut'))toggleCut();sy=null});
+
+  // ---- order sheet ----
+  var form=document.getElementById('orderForm'),sheet=document.getElementById('sheet'),g=document.getElementById('guests'),gOut=document.getElementById('gOut'),date=document.getElementById('date'),err=document.getElementById('err');
+  var t=new Date();t.setDate(t.getDate()+7);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());date.min=t.toISOString().slice(0,10);
+  function fmt(v){return new Date(v+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+  function upd(){
+    var f=form.querySelector('[name=flavor]:checked').value,c=F[f],n=+g.value;
+    gOut.textContent=n;
+    sheet.style.setProperty('--s-sponge',c.sponge);sheet.style.setProperty('--s-fill',c.fill);
+    var tiers=n<=20?1:n<=60?2:3;
+    document.getElementById('t2').classList.toggle('off',tiers<2);document.getElementById('t3').classList.toggle('off',tiers<3);
+    document.getElementById('sFlavor').textContent=c.name;
+    document.getElementById('sGuests').textContent=n;
+    document.getElementById('sTiers').textContent=tiers+(tiers>1?' tiers':' tier');
+    document.getElementById('sDate').textContent=date.value?fmt(date.value):'to be circled';
+    document.getElementById('sCalc').textContent=n+' slices × $8';
+    document.getElementById('sTotal').textContent='$'+(n*8).toLocaleString('en-US');
+  }
+  form.addEventListener('input',upd);form.addEventListener('change',upd);upd();
+  document.querySelectorAll('.pickf').forEach(function(b){b.addEventListener('click',function(){form.querySelector('[name=flavor][value='+b.dataset.f+']').checked=true;upd();setHeroFlavor(b.dataset.f);document.getElementById('order').scrollIntoView({behavior:'smooth'})})});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var miss=[];
+    if(!date.value)miss.push('the date');else if(date.value<date.min)miss.push('a date at least a week away (sketch, tasting, bake)');
+    if(!form.cname.value.trim())miss.push('your name');
+    if(miss.length){err.textContent='The sketch still needs '+miss.join(' and ')+'.';return}
+    err.textContent='';upd();
+    var no='FS-'+date.value.replace(/-/g,'').slice(2)+'-'+g.value;
+    document.getElementById('sheetNo').textContent='No. '+no;
+    document.getElementById('okText').textContent=form.cname.value.trim()+', your '+F[form.flavor.value].name.toLowerCase()+' cake for '+g.value+' guests is sketched for '+fmt(date.value)+'. We cut the first slice together. (Concept site: no order was sent.)';
+    sheet.classList.add('done');form.querySelector('[type=submit]').textContent='Sketch approved ✓';
+    if(innerWidth<980)sheet.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.getElementById('again').addEventListener('click',function(){form.reset();sheet.classList.remove('done');document.getElementById('sheetNo').textContent='No. FS-—';form.querySelector('[type=submit]').textContent='Approve my sketch';upd();form.scrollIntoView({behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>
